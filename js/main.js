@@ -114,3 +114,14 @@ form.addEventListener("submit", (e) => {
   formStatus.innerHTML = `Спасибо, ${name || "друг"}! (Серверной базы пока нет, данные не отправлены.) Чтобы заявка дошла по-настоящему — нажмите «Написать напрямую в MAX» и вставьте текст заявки в сообщение.`;
   form.reset();
 });
+
+/* ---------- кнопка MAX: на телефоне открываем приложение ---------- */
+const maxLink = document.getElementById("maxLink");
+if (maxLink) {
+  maxLink.addEventListener("click", () => {
+    const mobile = /android|iphone|ipad|ipod/i.test(navigator.userAgent);
+    if (mobile && maxLink.hostname === "web.max.ru") {
+      maxLink.hostname = "max.ru"; // универсальная ссылка: откроет приложение
+    }
+  });
+}
