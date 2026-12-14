@@ -126,22 +126,82 @@ h2 { font-size: clamp(28px, 3.6vw, 42px); font-weight: 700; margin-bottom: 10px;
 .rim { fill: var(--ink); }
 .tick { font-family: var(--font-mono); font-size: 13px; fill: var(--ink-soft); }
 .tickline { stroke: var(--ink-soft); stroke-width: 2; }
-.liquid-body { fill: var(--teal); transition: fill 1.2s ease; }
-.liquid-wave { fill: var(--teal); transition: fill 1.2s ease; }
-.hero-flask.reacting .liquid-body,
-.hero-flask.reacting .liquid-wave { fill: var(--copper); }
-.bubbles { opacity: 0; transition: opacity 0.6s ease; }
-.hero-flask.reacting .bubbles { opacity: 1; }
-.bub { fill: rgba(255,255,255,0.75); transform-origin: center; }
-.bub { animation: rise 2.4s linear infinite; }
-.b2 { animation-duration: 1.8s; animation-delay: 0.4s; }
-.b3 { animation-duration: 2.1s; animation-delay: 0.9s; }
-.b4 { animation-duration: 2.7s; animation-delay: 1.2s; }
-@keyframes rise {
-  from { transform: translateY(0); opacity: 1; }
-  80% { opacity: 1; }
-  to { transform: translateY(-190px); opacity: 0; }
+.liquid-body { fill: var(--liq, var(--teal)); transition: fill 1.1s ease; }
+.liquid-wave { fill: var(--liq, var(--teal)); transition: fill 1.1s ease; }
+.waves { animation: waveShift 7s linear infinite; }
+@keyframes waveShift { from { transform: translateX(0); } to { transform: translateX(-110px); } }
+
+/* пузырьки: общий каркас подъёма с лёгким дрожанием */
+.bubbles circle { opacity: 0; }
+.bub {
+  fill: rgba(255,255,255,0.85);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rise 2.4s linear infinite;
+  animation-play-state: paused;
 }
+.reacting .bub { animation-play-state: running; }
+@keyframes rise {
+  0%   { transform: translate(0,0) scale(1); opacity: 0; }
+  8%   { opacity: 0.9; }
+  30%  { transform: translate(4px,-50px) scale(1.06); }
+  55%  { transform: translate(-4px,-105px) scale(1.1); }
+  82%  { transform: translate(2px,-160px) scale(1.02); opacity: 0.9; }
+  100% { transform: translate(0,-190px) scale(0.6); opacity: 0; }
+}
+.b2 { animation-duration: 1.9s; animation-delay: 0.3s; }
+.b3 { animation-duration: 2.2s; animation-delay: 0.8s; }
+.b4 { animation-duration: 2.8s; animation-delay: 1.1s; }
+.b5 { animation-duration: 2.5s; animation-delay: 1.5s; }
+.b6 { animation-duration: 2.0s; animation-delay: 0.6s; }
+.b7 { animation-duration: 2.6s; animation-delay: 1.9s; }
+
+/* пар над горлом */
+.steam path { fill: none; stroke: rgba(16,39,43,0.35); stroke-width: 2.5; stroke-linecap: round; opacity: 0; }
+.reacting .steam .s1 { animation: steamRise 1.7s ease-in-out infinite; }
+.reacting .steam .s2 { animation: steamRise 1.7s ease-in-out 0.5s infinite; }
+.reacting .steam .s3 { animation: steamRise 1.7s ease-in-out 1s infinite; }
+.r-na.reacting .steam path, .r-k.reacting .steam path { opacity: 1; }
+.r-h2.reacting .steam path, .r-zn.reacting .steam path { animation: none; opacity: 0; }
+@keyframes steamRise {
+  0%   { opacity: 0; transform: translateY(6px) scale(0.8); }
+  40%  { opacity: 0.8; }
+  100% { opacity: 0; transform: translateY(-8px) scale(1.1); }
+}
+.r-na.reacting .steam path { stroke: rgba(198,73,31,0.45); }
+
+/* вспышка (гремучий газ) */
+.flash { fill: #ffffff; opacity: 0; pointer-events: none; }
+.r-h2.reacting .flash { animation: flashAnim 0.9s ease-out forwards; }
+@keyframes flashAnim {
+  0% { opacity: 0; } 18% { opacity: 0.85; } 45% { opacity: 0.35; } 100% { opacity: 0; }
+}
+
+/* нагрев (марганцовка) */
+.heat-glow { fill: var(--copper); opacity: 0; filter: url(#softBlur); }
+.r-k.reacting .heat-glow { opacity: 0.4; animation: glowPulse 1.6s ease-in-out infinite; }
+@keyframes glowPulse { 0%,100% { opacity: 0.25; } 50% { opacity: 0.55; } }
+.sediment { fill: #6b4a1f; opacity: 0; transition: opacity 1.6s ease 1.4s; }
+.r-k.reacting .sediment { opacity: 0.7; }
+
+/* частицы цинка */
+.zinc-dots circle { fill: #8b9291; opacity: 0; transition: opacity 0.9s ease 0.3s; }
+.r-zn.reacting .zinc-dots circle { opacity: 0.75; }
+
+/* капли на стенках (продукт — вода) */
+.wall-drops circle { fill: rgba(255,255,255,0.9); opacity: 0; transition: opacity 1.2s ease 0.9s; }
+.r-h2.reacting .wall-drops circle { opacity: 0.85; }
+
+/* характер пузырьков по реакциям */
+.r-na.reacting .bub { animation-duration: 1.15s; }
+.r-na.reacting .bub.b2 { animation-duration: 0.95s; }
+.r-na.reacting .bub.b4 { animation-duration: 1.3s; }
+.r-zn.reacting .bub { animation-duration: 3.4s; opacity: 0.55; }
+.r-k.reacting .bubbles .b3, .r-k.reacting .bubbles .b6, .r-k.reacting .bubbles .b7 { opacity: 0; animation: none; }
+.r-h2.reacting .bub { animation-duration: 1.6s; opacity: 0.5; }
+
+.hero-flask.reacting .liquid-body,
+.hero-flask.reacting .liquid-wave { fill: var(--liq, var(--copper)); }
 .reaction-panel {
   margin-top: 8px;
   background: var(--card);
@@ -149,34 +209,42 @@ h2 { font-size: clamp(28px, 3.6vw, 42px); font-weight: 700; margin-bottom: 10px;
   border-radius: var(--radius);
   padding: 18px 22px;
   box-shadow: 0 12px 30px rgba(16, 39, 43, 0.08);
+  text-align: left;
+}
+.panel-hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
 }
 .equation { font-family: var(--font-mono); font-size: 15px; display: block; }
 .reaction-note { font-size: 14px; color: var(--ink-soft); margin: 8px 0 14px; }
+.reagent-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.reagent-btn {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1.5px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.reagent-btn:hover { transform: translateY(-1px); }
+.reagent-btn.active { background: var(--ink); color: var(--paper); }
 .reaction-panel .btn { animation: pulseGlow 2.4s ease-in-out infinite; }
 @keyframes pulseGlow {
   0%, 100% { box-shadow: 0 0 0 0 rgba(198, 73, 31, 0.35); }
   50% { box-shadow: 0 0 0 8px rgba(198, 73, 31, 0); }
 }
-.element-tiles { position: absolute; inset: 0; pointer-events: none; }
-.tile {
-  position: absolute;
-  font-family: var(--font-mono);
-  font-weight: 600;
-  background: var(--card);
-  border: 1.5px solid var(--ink);
-  border-radius: 10px;
-  padding: 10px 12px 6px;
-  box-shadow: 0 8px 18px rgba(16, 39, 43, 0.12);
-  animation: floaty 5s ease-in-out infinite;
-}
-.tile small { display: block; font-size: 10px; font-weight: 400; opacity: 0.6; }
-.t-na { top: 8%; left: 0; color: var(--copper); animation-delay: 0.2s; }
-.t-h { top: 22%; right: 2%; color: var(--teal); animation-delay: 1.4s; }
-.t-o { bottom: 18%; left: 4%; color: var(--violet); animation-delay: 2.6s; }
-@keyframes floaty {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-10px) rotate(2deg); }
-}
+.liquid { transition: transform 0.8s ease; }
+.hero-flask.reacting .liquid { transform: translateY(-14px); }
+.liquid-toplight { fill: rgba(255,255,255,0.22); }
+.liquid-deep { fill: rgba(0,0,0,0.18); }
 
 /* ---------- formula belt ---------- */
 .formula-belt {
@@ -475,7 +543,7 @@ details p { margin-top: 10px; color: var(--ink-soft); font-size: 15px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .belt-track, .tile, .bub, .reaction-panel .btn { animation: none; }
+  .belt-track, .bub, .reaction-panel .btn { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
 

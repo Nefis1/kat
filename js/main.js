@@ -26,35 +26,54 @@ updateProgress();
 /* ---------- интерактивная реакция в колбе ---------- */
 const reactions = [
   {
-    equation: "2Na + 2H₂O → 2NaOH + H₂↑",
+    eq: "2Na + 2H₂O → 2NaOH + H₂↑",
     note: "Натрий реагирует с водой бурно — начнём первый урок именно с такого «вау».",
+    cls: "r-na", mid: "#e08a45", final: "#c6491f",
   },
   {
-    equation: "2H₂ + O₂ → 2H₂O",
+    eq: "2H₂ + O₂ → 2H₂O",
     note: "«Гремучий газ»: два газа превращаются в обычную воду. На уроке считаем, сколько воды получится.",
+    cls: "r-h2", mid: "#d8ecea", final: "#7fc9bf",
   },
   {
-    equation: "Zn + 2HCl → ZnCl₂ + H₂↑",
+    eq: "Zn + 2HCl → ZnCl₂ + H₂↑",
     note: "Цинк и соляная кислота — классика школьной лаборатории: шипит, пузырится, доказывает замещение.",
+    cls: "r-zn", mid: "#aab5b3", final: "#c3cfcc",
   },
   {
-    equation: "2KMnO₄ →(t) K₂MnO₄ + MnO₂ + O₂↑",
+    eq: "2KMnO₄ →(t) K₂MnO₄ + MnO₂ + O₂↑",
     note: "Марганцовка при нагревании отдаёт кислород — так в 8 классе знакомятся с реакциями разложения.",
+    cls: "r-k", mid: "#8e6fc4", final: "#b3a0d8",
   },
 ];
 const flask = document.querySelector(".hero-flask");
 const eqEl = document.getElementById("equation");
 const noteEl = document.getElementById("reactionNote");
 const reactBtn = document.getElementById("reactBtn");
+const reagentBtns = Array.from(document.querySelectorAll(".reagent-btn"));
 let rx = 0;
+let resetTimer = null;
+
+reagentBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    rx = Number(btn.dataset.rx);
+    reagentBtns.forEach((b) => b.classList.toggle("active", b === btn));
+    clearTimeout(resetTimer);
+    flask.classList.remove("reacting", ...reactions.map((x) => x.cls));
+    eqEl.textContent = reactions[rx].eq;
+    noteEl.textContent = reactions[rx].note;
+  });
+});
 
 reactBtn.addEventListener("click", () => {
-  flask.classList.remove("reacting");
-  void flask.offsetWidth; // restart animation
-  flask.classList.add("reacting");
-  rx = (rx + 1) % reactions.length;
-  eqEl.textContent = reactions[rx].equation;
-  noteEl.textContent = reactions[rx].note;
+  const r = reactions[rx];
+  clearTimeout(resetTimer);
+  flask.classList.remove("reacting", ...reactions.map((x) => x.cls));
+  void flask.offsetWidth; // перезапуск CSS-анимаций
+  flask.style.setProperty("--liq", r.mid);
+  flask.classList.add("reacting", r.cls);
+  setTimeout(() => { flask.style.setProperty("--liq", r.final); }, 750);
+  resetTimer = setTimeout(() => flask.classList.remove("reacting"), 5000);
 });
 
 /* ---------- мини-таблица Менделеева ---------- */

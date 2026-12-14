@@ -52,35 +52,66 @@
       <!-- Signature: интерактивная колба -->
       <div class="hero-flask reveal" aria-label="Интерактивная демонстрация химической реакции">
         <div class="flask-stage">
-          <svg class="flask" viewBox="0 0 220 300" aria-hidden="true">
-            <defs>
+          <svg class="flask" viewBox="0 0 220 300" aria-hidden="true">            <defs>
               <clipPath id="liquidClip">
                 <path d="M78 40 h64 v48 l38 128 a34 34 0 0 1 -33 44 h-74 a34 34 0 0 1 -33 -44 l38 -128 z"/>
               </clipPath>
+              <filter id="softBlur" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="6"/>
+              </filter>
             </defs>
+            <ellipse class="heat-glow" cx="110" cy="296" rx="72" ry="10"/>
             <g class="liquid" clip-path="url(#liquidClip)">
-              <rect class="liquid-body" x="30" y="255" width="160" height="70" />
-              <path class="liquid-wave" d="M0 258 q27 -10 55 0 t55 0 t55 0 t55 0 v70 h-220 z"/>
+              <rect class="liquid-body" x="45" y="168" width="130" height="134" />
+              <g class="waves">
+                <path class="liquid-wave" d="M0 166 q27 -8 55 0 t55 0 t55 0 t55 0 v140 h-220 z"/>
+                <path class="liquid-wave" transform="translate(110,0)" d="M0 166 q27 -8 55 0 t55 0 t55 0 t55 0 v140 h-220 z"/>
+              </g>
+            </g>
+            <g clip-path="url(#liquidClip)">
+              <rect class="liquid-toplight" x="45" y="166" width="130" height="26"/>
+              <rect class="liquid-deep" x="45" y="252" width="130" height="50"/>
+              <ellipse class="sediment" cx="110" cy="310" rx="55" ry="16"/>
+              <g class="zinc-dots">
+                <circle cx="92" cy="300" r="3"/><circle cx="104" cy="294" r="2.4"/>
+                <circle cx="118" cy="300" r="3.4"/><circle cx="128" cy="292" r="2.2"/>
+                <circle cx="97" cy="288" r="1.8"/><circle cx="112" cy="290" r="2.6"/>
+              </g>
+            </g>
+            <g class="wall-drops">
+              <circle cx="88" cy="150" r="2.6"/><circle cx="134" cy="170" r="2.2"/>
+              <circle cx="91" cy="192" r="1.9"/><circle cx="131" cy="210" r="2.4"/>
             </g>
             <g class="bubbles" aria-hidden="true">
-              <circle class="bub b1" cx="96" cy="290" r="5"/>
-              <circle class="bub b2" cx="118" cy="296" r="3.5"/>
-              <circle class="bub b3" cx="108" cy="286" r="2.5"/>
-              <circle class="bub b4" cx="130" cy="292" r="4.5"/>
+              <circle class="bub b1" cx="96" cy="290" r="6"/>
+              <circle class="bub b2" cx="118" cy="296" r="4.5"/>
+              <circle class="bub b3" cx="108" cy="286" r="3.2"/>
+              <circle class="bub b4" cx="130" cy="292" r="5.5"/>
+              <circle class="bub b5" cx="88" cy="296" r="3.8"/>
+              <circle class="bub b6" cx="123" cy="288" r="2.6"/>
+              <circle class="bub b7" cx="101" cy="294" r="2.2"/>
             </g>
+            <g class="steam" aria-hidden="true">
+              <path class="st s1" d="M96 24 q-6 -8 0 -16 q6 -8 0 -14"/>
+              <path class="st s2" d="M110 26 q-6 -8 0 -16 q6 -8 0 -14"/>
+              <path class="st s3" d="M124 24 q-6 -8 0 -16 q6 -8 0 -14"/>
+            </g>
+            <ellipse class="flash" cx="110" cy="205" rx="60" ry="80"/>
             <path class="glass" d="M78 40 h64 v48 l38 128 a34 34 0 0 1 -33 44 h-74 a34 34 0 0 1 -33 -44 l38 -128 z" />
             <rect class="rim" x="70" y="32" width="80" height="10" rx="5"/>
             <text class="tick" x="150" y="150">−</text><line class="tickline" x1="140" y1="146" x2="152" y2="146"/>
           </svg>
-          <div class="element-tiles" aria-hidden="true">
-            <span class="tile t-na">Na<small>11</small></span>
-            <span class="tile t-h">H<small>1</small></span>
-            <span class="tile t-o">O<small>8</small></span>
-          </div>
         </div>
         <div class="reaction-panel">
+          <p class="panel-hint">Выберите реагент — и проведите опыт</p>
           <code class="equation" id="equation">2Na + 2H₂O → 2NaOH + H₂↑</code>
           <p class="reaction-note" id="reactionNote">Натрий реагирует с водой бурно — начнём первый урок именно с такого «вау».</p>
+          <div class="reagent-row" role="group" aria-label="Выбор реагента">
+            <button class="reagent-btn active" data-rx="0" type="button">Na</button>
+            <button class="reagent-btn" data-rx="1" type="button">H₂ + O₂</button>
+            <button class="reagent-btn" data-rx="2" type="button">Zn</button>
+            <button class="reagent-btn" data-rx="3" type="button">KMnO₄</button>
+          </div>
           <button class="btn btn-small" id="reactBtn" type="button">Провести реакцию</button>
         </div>
       </div>
