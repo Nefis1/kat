@@ -425,7 +425,7 @@ details p { margin-top: 10px; color: var(--ink-soft); font-size: 15px; }
 .yandex-form-wrap { display: grid; gap: 16px; }
 .yandex-form-wrap iframe {
   width: 100%;
-  min-height: 480px;
+  min-height: 620px;
   border: 0;
   border-radius: 12px;
   background: #fff;
@@ -464,6 +464,9 @@ details p { margin-top: 10px; color: var(--ink-soft); font-size: 15px; }
 /* ---------- responsive ---------- */
 @media (max-width: 1020px) {
   .site-nav { display: none; }
+  .site-header { justify-content: space-between; }
+  .logo { font-size: 17px; }
+  .logo svg, .logo img { width: 26px; height: 26px; }
   .hero { grid-template-columns: 1fr; }
   .cards-3, .review-grid, .price-grid { grid-template-columns: 1fr; }
   .tutor-grid, .format-grid, .signup-box { grid-template-columns: 1fr; }
