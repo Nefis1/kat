@@ -103,18 +103,6 @@ ELEMENTS.forEach((el) => {
   ptableGrid.appendChild(tile);
 });
 
-/* ---------- форма заявки (демо: без бэкенда) ---------- */
-const form = document.getElementById("signupForm");
-const formStatus = document.getElementById("formStatus");
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const name = form.name.value.trim();
-  const contact = form.contact.value.trim();
-  const note = form.note.value.trim();
-  formStatus.innerHTML = `Спасибо, ${name || "друг"}! (Серверной базы пока нет, данные не отправлены.) Чтобы заявка дошла по-настоящему — нажмите «Написать напрямую в MAX» и вставьте текст заявки в сообщение.`;
-  form.reset();
-});
-
 /* ---------- кнопка MAX: на телефоне открываем приложение ---------- */
 const maxLink = document.getElementById("maxLink");
 if (maxLink) {

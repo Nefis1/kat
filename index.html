@@ -243,15 +243,12 @@
           <h2>Оставьте заявку — отвечу в течение дня</h2>
           <p>Расскажите пару слов о ребёнке: класс, учебник, что даётся труднее всего.</p>
         </div>
-        <form class="signup-form" id="signupForm" autocomplete="on">
-          <label>Ваше имя<input type="text" name="name" required placeholder="Марина" /></label>
-          <label>Телефон или e-mail<input type="text" name="contact" required placeholder="+7 ……" /></label>
-          <label>Класс и пожелания<textarea name="note" rows="3" placeholder="8 класс, учебник Габриеляна, не идёт тема «моль»"></textarea></label>
-          <button class="btn btn-wide" type="submit">Отправить заявку</button>
-          <a class="btn btn-ghost btn-wide" id="maxLink" href="https://max.ru/u/f9LHodD0cOK8fbgLPn5awx6n-RtcqeH11FOG_zd1FiyBjoux38G-pQbRUxc" target="_blank" rel="noopener">Написать напрямую в MAX</a>
-          <p class="form-status" id="formStatus" role="status"></p>
+        <div class="yandex-form-wrap">
+          <script src="https://forms.yandex.ru/_static/embed.js"></script>
+          <iframe src="https://forms.yandex.ru/cloud/6b1fe1db49af4723da3c7cde?iframe=1" frameborder="0" name="ya-form-6b1fe1db49af4723da3c7cde" width="650" title="Форма заявки на пробное занятие"></iframe>
+          <a class="btn btn-ghost btn-wide" id="maxLink" href="https://web.max.ru/255615567" target="_blank" rel="noopener">Написать напрямую в MAX</a>
           <p class="form-hint">Отправляя заявку, вы соглашаетесь на обработку персональных данных.</p>
-        </form>
+        </div>
       </div>
     </section>
 
