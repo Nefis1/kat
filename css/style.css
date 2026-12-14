@@ -493,7 +493,7 @@ details p { margin-top: 10px; color: var(--ink-soft); font-size: 15px; }
 .yandex-form-wrap { display: grid; gap: 16px; }
 .yandex-form-wrap iframe {
   width: 100%;
-  min-height: 620px;
+  min-height: 520px;
   border: 0;
   border-radius: 12px;
   background: #fff;
