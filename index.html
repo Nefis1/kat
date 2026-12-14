@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Екатерина Сергеева — Химия с пониманием — репетитор по химии для 8 класса</title>
+  <meta name="description" content="Репетитор по химии для школьников. Специализация — 8 класс: именно здесь начинается химия. Онлайн-занятия, разбор опытов, подготовка к контрольным и ОГЭ в перспективе." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=Manrope:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="ph-progress" aria-hidden="true"><i></i></div>
+
+  <header class="site-header">
+    <a class="logo" href="#top">
+      <img src="assets/logo.jfif" alt="Логотип" width="32" height="32" style="border-radius: 50%; object-fit: cover;" />
+      <span>РепетиторХимия<b>.РФ</b></span>
+    </a>
+    <nav class="site-nav" aria-label="Основная навигация">
+      <a href="#why">Почему с 8 класса</a>
+      <a href="#program">Программа</a>
+      <a href="#tutor">О репетиторе</a>
+      <a href="#format">Занятия</a>
+      <a href="#price">Цены</a>
+    </nav>
+    <a class="btn btn-small" href="#signup">Записаться</a>
+  </header>
+
+  <main id="top">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Репетитор по химии · онлайн</p>
+        <h1>Химия начинается<br />в <span class="accent">8&nbsp;классе</span> —<br />и здесь важно её понять!</h1>
+        <p class="lead">Первый год химии решает, станет предмет любимым или страшным. Объясняю с нуля, через понятные аналогии и реальные опыты, пока не скажешь «а, вот оно что».</p>
+        <div class="hero-actions">
+          <a class="btn" href="#signup">Пробное занятие — бесплатно</a>
+          <a class="btn btn-ghost" href="#program">Смотреть программу</a>
+        </div>
+        <ul class="hero-stats">
+          <li><b>3 года</b><span>практики репетитором</span></li>
+          <li><b>20+ </b><span>учеников 8–11 классов</span></li>
+          <li><b>4,9 / 5</b><span>средняя оценка отзывов</span></li>
+        </ul>
+      </div>
+
+      <!-- Signature: интерактивная колба -->
+      <div class="hero-flask reveal" aria-label="Интерактивная демонстрация химической реакции">
+        <div class="flask-stage">
+          <svg class="flask" viewBox="0 0 220 300" aria-hidden="true">
+            <defs>
+              <clipPath id="liquidClip">
+                <path d="M78 40 h64 v48 l38 128 a34 34 0 0 1 -33 44 h-74 a34 34 0 0 1 -33 -44 l38 -128 z"/>
+              </clipPath>
+            </defs>
+            <g class="liquid" clip-path="url(#liquidClip)">
+              <rect class="liquid-body" x="30" y="255" width="160" height="70" />
+              <path class="liquid-wave" d="M0 258 q27 -10 55 0 t55 0 t55 0 t55 0 v70 h-220 z"/>
+            </g>
+            <g class="bubbles" aria-hidden="true">
+              <circle class="bub b1" cx="96" cy="290" r="5"/>
+              <circle class="bub b2" cx="118" cy="296" r="3.5"/>
+              <circle class="bub b3" cx="108" cy="286" r="2.5"/>
+              <circle class="bub b4" cx="130" cy="292" r="4.5"/>
+            </g>
+            <path class="glass" d="M78 40 h64 v48 l38 128 a34 34 0 0 1 -33 44 h-74 a34 34 0 0 1 -33 -44 l38 -128 z" />
+            <rect class="rim" x="70" y="32" width="80" height="10" rx="5"/>
+            <text class="tick" x="150" y="150">−</text><line class="tickline" x1="140" y1="146" x2="152" y2="146"/>
+          </svg>
+          <div class="element-tiles" aria-hidden="true">
+            <span class="tile t-na">Na<small>11</small></span>
+            <span class="tile t-h">H<small>1</small></span>
+            <span class="tile t-o">O<small>8</small></span>
+          </div>
+        </div>
+        <div class="reaction-panel">
+          <code class="equation" id="equation">2Na + 2H₂O → 2NaOH + H₂↑</code>
+          <p class="reaction-note" id="reactionNote">Натрий реагирует с водой бурно — начнём первый урок именно с такого «вау».</p>
+          <button class="btn btn-small" id="reactBtn" type="button">Провести реакцию</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- marquee формул -->
+    <div class="formula-belt" aria-hidden="true">
+      <div class="belt-track">
+        <span>2H₂ + O₂ → 2H₂O</span><span>·</span><span>CH₄ + 2O₂ → CO₂ + 2H₂O</span><span>·</span><span>M = m / n</span><span>·</span><span>2Mg + O₂ → 2MgO</span><span>·</span><span>pH &lt; 7 — кислая среда</span><span>·</span><span>Zn + 2HCl → ZnCl₂ + H₂↑</span><span>·</span>
+        <span>2H₂ + O₂ → 2H₂O</span><span>·</span><span>CH₄ + 2O₂ → CO₂ + 2H₂O</span><span>·</span><span>M = m / n</span><span>·</span><span>2Mg + O₂ → 2MgO</span><span>·</span><span>pH &lt; 7 — кислая среда</span><span>·</span><span>Zn + 2HCl → ZnCl₂ + H₂↑</span><span>·</span>
+      </div>
+    </div>
+
+    <!-- ================= WHY ================= -->
+    <section class="section why" id="why">
+      <div class="section-head reveal">
+        <p class="eyebrow">Почему именно 8 класс</p>
+        <h2>Первый год химии — фундамент. Треснет — переделывать больно.</h2>
+      </div>
+      <div class="cards-3">
+        <article class="card reveal">
+          <svg class="card-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 24 h8 M28 24 h6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="17" r="2.5" fill="currentColor"/></svg>
+          <h3>Всё строится на базе 8 класса</h3>
+          <p>Валентность, молярная масса, типы реакций — без этого 9–11 классы и ОГЭ/ЕГЭ превращаются в зубрёжку формул без смысла.</p>
+        </article>
+        <article class="card reveal">
+          <svg class="card-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 6 h12 v14 l12 16 a6 6 0 0 1 -5 9 H11 a6 6 0 0 1 -5 -9 l12 -16 z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
+          <h3>Школа не успевает объяснить</h3>
+          <p>На урок у учителя 2–3 минуты на ученика. У меня занятие — целиком про вашего ребёнка: где непонятно, там и останавливаемся.</p>
+        </article>
+        <article class="card reveal">
+          <svg class="card-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40 V20 M20 40 V10 M32 40 V26 M42 40 V16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M6 40 h38" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          <h3>Оценки — побочный эффект</h3>
+          <p>Ученики, которые поняли логику предмета, сами начинают решать задачи и выходят на «4» и «5» за одну–две четверти.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= PROGRAM ================= -->
+    <section class="section program" id="program">
+      <div class="section-head reveal">
+        <p class="eyebrow">Программа 8 класса</p>
+        <h2>Что пройдём за учебный год</h2>
+        <p class="section-sub">Курс повторяет линию учебника Габриеляна / Рудзитиса и адаптируется под вашего учителя.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item reveal"><span class="tl-tag">Сент–Окт</span><div><h3>Предмет химии. Вещества</h3><p>Что такое вещество, атом, молекула. Правила техники безопасности — и первые демонстрации.</p></div></div>
+        <div class="tl-item reveal"><span class="tl-tag">Окт–Ноя</span><div><h3>Атомы. Строение вещества</h3><p>Электронные оболочки, изотопы, простые и сложные вещества. Учимся читать таблицу Менделеева как карту.</p></div></div>
+        <div class="tl-item reveal"><span class="tl-tag">Ноя–Дек</span><div><h3>Валентность и формулы</h3><p>Составляем формулы по валентности, относительная атомная и молекулярная масса — первая настоящая химическая арифметика.</p></div></div>
+        <div class="tl-item reveal"><span class="tl-tag">Дек–Янв</span><div><h3>Количество вещества</h3><p>Моль, молярная масса, число Авогадро. Здесь чаще всего «проседают» — здесь мы и закрепимся.</p></div></div>
+        <div class="tl-item reveal"><span class="tl-tag">Фев–Мар</span><div><h3>Реакции и их типы</h3><p>Уравнения реакций, типы: соединение, разложение, замещение, обмен. Тренируем расстановку коэффициентов.</p></div></div>
+        <div class="tl-item reveal"><span class="tl-tag">Апр–Май</span><div><h3>Растворы. Итоговое повторение</h3><p>Массовая доля раствора, задачи на смеси. Итоговое повторение и подготовка к годовой контрольной.</p></div></div>
+      </div>
+    </section>
+
+    <!-- ================= TUTOR ================= -->
+    <section class="section tutor" id="tutor">
+      <div class="tutor-grid">
+        <div class="tutor-photo reveal">
+          <img src="assets/logo.jfif" alt="Екатерина Сергеева — репетитор по химии" class="tutor-img" />
+          <div class="tutor-badge">
+            <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 16 l4 4 7-8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>КГМУ, фарм.фак.</span>
+          </div>
+        </div>
+        <div class="tutor-copy reveal">
+          <p class="eyebrow">О репетиторе</p>
+          <h2>Екатерина Сергеева</h2>
+          <p class="lead">Выпускница КГМУ 2008 года. Стаж в области управления и экономики фармации более 20 лет. С 2024 года объясняю химию школьникам. За это время вывела главный принцип: сначала — «зачем и почему», потом — формула.</p>
+          <ul class="tutor-list">
+            <li>Фармацевтический факультет КГМУ</li>
+            <li>Провожу безопасные демо-опыты на камеру на каждом втором занятии</li>
+          </ul>
+          <blockquote class="tutor-quote">«Химия — это не таблица для зубрёжки. Это объяснение того, почему суп солёный, ржавеет велосипед и почему нельзя смешивать «Белизну» с чистящим средством».</blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FORMAT + mini periodic table ================= -->
+    <section class="section format" id="format">
+      <div class="section-head reveal">
+        <p class="eyebrow">Как проходят занятия</p>
+        <h2>Онлайн, но с настоящими опытами</h2>
+      </div>
+      <div class="format-grid">
+        <ul class="format-list reveal">
+          <li><b>90 минут</b><span>1–2 раза в неделю, Яндекс Телемост + интерактивная доска</span></li>
+          <li><b>Домашние задачи</b><span>5–6 коротких заданий после каждого урока, с проверкой</span></li>
+          <li><b>Видеоопыты</b><span>записанные демонстрации к каждой теме 8 класса</span></li>
+          <li><b>Отчёт родителям</b><span>короткая сводка после каждого занятия</span></li>
+        </ul>
+        <div class="ptable reveal" aria-label="Мини-таблица Менделеева: первые 20 элементов. Наведите курсор на элемент, чтобы узнать о нём больше.">
+          <div class="ptable-grid" id="ptableGrid"></div>
+          <div class="ptable-info" id="ptableInfo" role="status">Наведите курсор на элемент — короткая справка о нём.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REVIEWS ================= -->
+    <section class="section reviews" id="reviews">
+      <div class="section-head reveal">
+        <p class="eyebrow">Отзывы родителей</p>
+        <h2>Результаты, которые замечают дома</h2>
+      </div>
+      <div class="review-grid">
+        <figure class="review reveal"><blockquote>«Дочь раньше плакала над параграфом, теперь объясняет мне за ужином, почему ржавеет гвоздь. Из тройки вышли на четвёрку за четверть.»</blockquote><figcaption>Марина, мама ученицы 8 класса</figcaption></figure>
+        <figure class="review reveal"><blockquote>«Сын в начале года говорил, что химия — „непонятная магия“. После курса молей сам решает задачи. Готовимся к ОГЭ дальше.»</blockquote><figcaption>Дмитрий, папа ученика 9 класса</figcaption></figure>
+        <figure class="review reveal"><blockquote>«Нравится, что после каждого занятия приходит понятный отчёт: что прошли, что задали, что получилось. Впервые не надо выпрашивать информацию.»</blockquote><figcaption>Ольга, мама ученицы 8 класса</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ================= PRICE ================= -->
+    <section class="section price" id="price">
+      <div class="section-head reveal">
+        <p class="eyebrow">Стоимость</p>
+        <h2>Прозрачные цены, без пакетов «на веру»</h2>
+      </div>
+      <div class="price-grid">
+        <article class="price-card reveal">
+          <h3>Разовое занятие</h3>
+          <p class="price-value">1 700 ₽<span> / 90 мин</span></p>
+          <ul><li>одно занятие по расписанию</li><li>домашнее задание с проверкой</li></ul>
+          <a class="btn btn-ghost" href="#signup">Записаться</a>
+        </article>
+        <article class="price-card featured reveal">
+          <span class="price-flag">Популярный</span>
+          <h3>Абонемент / курс на полный учебный год</h3>
+          <p class="price-value">1 500 ₽<span> / 90 мин</span></p>
+          <ul><li>курс из 30 занятий</li><li>видеозаписи занятий</li><li>перенос урока без потери оплаты</li></ul>
+          <a class="btn" href="#signup">Записаться</a>
+        </article>
+        <article class="price-card reveal">
+          <h3>Пробное занятие</h3>
+          <p class="price-value">0 ₽<span> / 30 мин</span></p>
+          <ul><li>знакомство и диагностика</li><li>план на четверть</li><li>без обязательств</li></ul>
+          <a class="btn btn-ghost" href="#signup">Записаться</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section faq" id="faq">
+      <div class="section-head reveal">
+        <p class="eyebrow">Вопросы</p>
+        <h2>Часто спрашивают</h2>
+      </div>
+      <div class="faq-list">
+        <details class="reveal"><summary>Мой ребёнок «гуманитарий», справится ли?</summary><p>Справится. Химия в 8 классе — это в первую очередь логика и аккуратность, а не способность к математике. Как раз гуманитариям помогает моя подача через истории и аналогии.</p></details>
+        <details class="reveal"><summary>Нужно ли что-то устанавливать для занятий?</summary><p>На компьютере достаточно MAX и Яндекс Телемост в браузере. Интерактивную доску открываем по ссылке, домашние задания проверяю в переписке.</p></details>
+        <details class="reveal"><summary>Опоздали с началом года — не поздно подключиться?</summary><p>Не поздно до конца второго полугодия. Начинаем с диагностики и закрываем пропущенные темы за 4–6 занятий.</p></details>
+        <details class="reveal"><summary>А до 11 класса вы тоже занимаетесь?</summary><p>Да, веду 8–11 классы и подготовку к ОГЭ/ЕГЭ. Но основная специализация — старт в 8 классе, там закладывается всё остальное.</p></details>
+      </div>
+    </section>
+
+    <!-- ================= SIGNUP ================= -->
+    <section class="section signup" id="signup">
+      <div class="signup-box reveal">
+        <div class="signup-copy">
+          <p class="eyebrow">Пробное занятие — бесплатно</p>
+          <h2>Оставьте заявку — отвечу в течение дня</h2>
+          <p>Расскажите пару слов о ребёнке: класс, учебник, что даётся труднее всего.</p>
+        </div>
+        <form class="signup-form" id="signupForm" autocomplete="on">
+          <label>Ваше имя<input type="text" name="name" required placeholder="Марина" /></label>
+          <label>Телефон или e-mail<input type="text" name="contact" required placeholder="+7 ……" /></label>
+          <label>Класс и пожелания<textarea name="note" rows="3" placeholder="8 класс, учебник Габриеляна, не идёт тема «моль»"></textarea></label>
+          <button class="btn btn-wide" type="submit">Отправить заявку</button>
+          <a class="btn btn-ghost btn-wide" id="maxLink" href="https://web.max.ru/255615567" target="_blank" rel="noopener">Написать напрямую в MAX</a>
+          <p class="form-status" id="formStatus" role="status"></p>
+          <p class="form-hint">Отправляя заявку, вы соглашаетесь на обработку персональных данных.</p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p><b>РепетиторХимия.РФ</b> · репетитор по химии для 8–11 классов · онлайн</p>
+    <p>Екатерина Сергеева · <a href="tel:+79178833661">+7 (917) 88-33-66-1</a> · <a href="mailto:newsergeeva@mail.ru">newsergeeva@mail.ru</a></p>
+    <p class="footer-note">Ознакомительный сайт. Все материалы носят информационный характер.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
