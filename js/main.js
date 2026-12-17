@@ -122,13 +122,3 @@ ELEMENTS.forEach((el) => {
   ptableGrid.appendChild(tile);
 });
 
-/* ---------- кнопка MAX: на телефоне открываем приложение ---------- */
-const maxLink = document.getElementById("maxLink");
-if (maxLink) {
-  maxLink.addEventListener("click", () => {
-    const mobile = /android|iphone|ipad|ipod/i.test(navigator.userAgent);
-    if (mobile && maxLink.hostname === "web.max.ru") {
-      maxLink.hostname = "max.ru"; // универсальная ссылка: откроет приложение
-    }
-  });
-}
